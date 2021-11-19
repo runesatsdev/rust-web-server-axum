@@ -1,9 +1,11 @@
 use domain::UsersManager;
+use tracing::debug;
 
 use crate::{
     adventures::response::MyAdventuresResponse, response::ErrorResponse, routes::AuthUser, AppState,
 };
 
+#[tracing::instrument(skip(user, state))]
 pub async fn my_list_adventures(
     AuthUser(user): AuthUser,
     state: AppState,
